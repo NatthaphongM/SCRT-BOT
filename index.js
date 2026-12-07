@@ -1125,3 +1125,15 @@ process.on('unhandledRejection', (err) => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
+const http = require('http');
+
+const PORT = process.env.PORT || 10000;
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end(`${BOT_NAME} is running`);
+  })
+  .listen(PORT, '0.0.0.0', () => {
+    console.log(`HTTP keep-alive server listening on port ${PORT}`);
+  });
